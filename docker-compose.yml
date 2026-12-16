@@ -5,9 +5,9 @@ services:
       - inttest
     build: ./webapp
     environment:
-      - ConnectionStrings__DbConnection=Server=sqlserver,1433\sql;Database=AppPoc.Dev;user id=sa;password=2019#Integration;MultipleActiveResultSets=true      
+      - ConnectionStrings__DbConnection=Server=sqlserver,1433\sql;Database=AppPoc.Dev;user id=sa;password=2019#Integration;MultipleActiveResultSets=true;TrustServerCertificate=True      
     ports:
-      - "8088:80"
+      - "8088:8080"
     depends_on:
       - sqlserver
   sqlserver:
@@ -27,11 +27,11 @@ services:
     depends_on: 
       - web
     environment: 
-      - CYPRESS_baseUrl=http://web:80
+      - CYPRESS_baseUrl=http://web:8080
     command: npx cypress run
     volumes:
       - ./e2e/cypress:/app/cypress
-      - ./e2e/cypress.json:/app/cypress.json
+      - ./e2e/cypress.config.js:/app/cypress.config.js
 
 networks:
   inttest:
