@@ -1,5 +1,4 @@
-
-FROM cypress/base:10
+FROM cypress/base:22.21.0
 WORKDIR /app
 
 # dependencies will be installed only if the package files change
